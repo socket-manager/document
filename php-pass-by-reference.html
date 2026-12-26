@@ -96,7 +96,7 @@
         <div class="layout">
             <div class="menu" role="navigation" aria-label="ページメニュー">
                 <h2 class="menu-title">SOCKET-MANAGER</h2>
-                <h4 class="menu-reference menu-page-title-bottom"><a href="./reference/" target="_blank">&gt;&gt; Reference</a></h4>
+                <h4 class="menu-reference menu-page-title-bottom"><a href="./reference/" target="_blank" rel="noopener">&gt;&gt; Reference</a></h4>
                 <h2 class="menu-label">MAIN-MENU</h2>
                 <div class="menu-text">
 
@@ -126,9 +126,9 @@
                 <div class="menu-line"></div>
                 <div class="menu-text">
 
-                    <h3 class="menu-page-title-link-for-runtime-manager"><a href="./runtime-manager/" target="_blank">&gt;&gt; ランタイムライブラリ</a></h3>
+                    <h3 class="menu-page-title-link-for-runtime-manager"><a href="./runtime-manager/" target="_blank" rel="noopener">&gt;&gt; ランタイムライブラリ</a></h3>
 
-                    <h3 class="menu-page-title-link-for-runtime-manager"><a href="./simple-socket/" target="_blank">&gt;&gt; シンプルソケット機能</a></h3>
+                    <h3 class="menu-page-title-link-for-runtime-manager"><a href="./simple-socket/" target="_blank" rel="noopener">&gt;&gt; シンプルソケット機能</a></h3>
 
                 </div>
                 <h3 class="menu-label-sub">ADVANCED</h3>
@@ -178,11 +178,11 @@
                 <div class="menu-line"></div>
                 <div class="menu-text">
 
-                    <h3 class="menu-page-title-link-for-minecraft"><a href="./minecraft-contents/" target="_blank">&gt;&gt; マインクラフト専用環境</a></h3>
+                    <h3 class="menu-page-title-link-for-minecraft"><a href="./minecraft-contents/" target="_blank" rel="noopener">&gt;&gt; マインクラフト専用環境</a></h3>
 
-                    <h3 class="menu-page-title-link-for-launcher"><a href="./launcher/" target="_blank">&gt;&gt; GUI & CLI ランチャー</a></h3>
+                    <h3 class="menu-page-title-link-for-launcher"><a href="./launcher/" target="_blank" rel="noopener">&gt;&gt; GUI & CLI ランチャー</a></h3>
 
-                    <h3 class="menu-page-title-link-for-rest-api"><a href="./rest-api/" target="_blank">&gt;&gt; REST-APIサーバー開発環境</a></h3>
+                    <h3 class="menu-page-title-link-for-rest-api"><a href="./rest-api/" target="_blank" rel="noopener">&gt;&gt; REST-APIサーバー開発環境</a></h3>
 
                 </div>
                 <h2 class="menu-label">EXTRA-MENU</h2>
@@ -237,7 +237,7 @@
 
                 <div class="text-block">
                     ここでは当フレームワーク環境で使っているPHPの技術情報を中心に備忘録としてまとめています。<br />
-                    今回対象となる環境は<font><a href="./minecraft-contents/index.html" target="_blank">▶マインクラフトの環境</a></font>のページでご紹介している<code>contents-project</code>というプロジェクト環境になります。<br /><br />
+                    今回対象となる環境は<font><a href="./minecraft-contents/index.html" target="_blank" rel="noopener">▶マインクラフトの環境</a></font>のページでご紹介している<code>contents-project</code>というプロジェクト環境になります。<br /><br />
                 </div>
 
                 <a id="standard"></a>
@@ -255,7 +255,7 @@ function testFunction(&$test)
                     上記のように関数呼び出しでリターン値以外のデータも取得したい時によく使われる方法だと思います。<br />
                     他にもクロージャーとのデータのやり取りをする場合にも使われる事がありますが、ここで注目すべきは<code>$test</code>という引数の先頭に<code>&</code>（アンパサンド）が付いているところです。<br /><br />
 
-                    <font><a href="https://www.php.net/manual/ja/language.references.whatare.php" target="_blank">&gt;&gt; PHP公式マニュアル</a></font>には以下のように書かれています。<br />
+                    <font><a href="https://www.php.net/manual/ja/language.references.whatare.php" target="_blank" rel="noopener">&gt;&gt; PHP公式マニュアル</a></font>には以下のように書かれています。<br />
                     <blockquote role="note" aria-label="PHPの公式サイトからの引用">
                         これは C のポインタとは異なります。
                     </blockquote>
@@ -281,7 +281,7 @@ function testFunction(&$test)
                     「アドレス渡し」というのはこの唯一無二の番地の部分を渡している事になるので、変数のコピーではなく変数が格納されているメモリ上の実体を常に指し示す事になります。<br /><br />
 
                     C言語ではこのアドレス（上記の例では１００という値）をポインタ変数というものに代入してアドレスそのものを変数として扱う事ができますが、PHPではこのポインタ変数というものが存在しません。
-                    <font><a href="https://www.php.net/manual/ja/language.references.whatare.php" target="_blank">&gt;&gt; PHP公式マニュアル</a></font>には以下のように書かれています。<br />
+                    <font><a href="https://www.php.net/manual/ja/language.references.whatare.php" target="_blank" rel="noopener">&gt;&gt; PHP公式マニュアル</a></font>には以下のように書かれています。<br />
 
                     <blockquote role="note" aria-label="PHPの公式サイトからの引用">
                         リファレンスは、Unix ファイルシステムの ハードリンクのようなものであると考えられます。
@@ -364,7 +364,7 @@ void testFunction(char *inside)
                 <h2 class="subtitle">実装例</h2>
 
                 <div class="text-block">
-                    それでは<font><a href="./minecraft-contents/stand.html" target="_blank">▶スタンドの弓矢</a></font>のソースから抜粋したsocket-managerフレームワーク上での実装を見てみます。<br />
+                    それでは<font><a href="./minecraft-contents/stand.html" target="_blank" rel="noopener">▶スタンドの弓矢</a></font>のソースから抜粋したsocket-managerフレームワーク上での実装を見てみます。<br />
                     今回対象にしている部分は以下の内容です。<br />
 
                     <pre color-change="php" aria-label="マインクラフトの相対座標の計算処理（app/UnitParameter/ParameterForMinecraft.php内）">
