@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1" />
 
         <title>フレームワークのご紹介 | SOCKET-MANAGER Framework For PHP</title>
-        <meta name="description" content="SOCKET-MANAGER Framework は、TCP/UDP/WebSocket/REST-API を統一アーキテクチャで扱う PHP 向け通信基盤です。ゼロコピー設計とステートマシンにより、CPU割当なし・128MBで10万同時接続をサブミリ秒で処理する実運用スケール性能を実現します。" />
+        <meta name="description" content="SOCKET-MANAGER Frameworkは、TCP・UDP・WebSocket・WebTransport（QUIC / HTTP/3）・REST-APIに対応した次世代型PHP通信フレームワーク。CUEIアーキテクチャ、ステートマシンによる状態・シーケンス管理、ゼロコピー設計を統合。WebSocket / TCPで10万同時接続・サブミリ秒性能を実証しています。" />
         <meta name="keywords" content="SOCKET-MANAGER, PHP Framework, リアルタイム通信, WebSocket, TCP, UDP, REST-API, ステートマシン, 非同期処理, イベントループ, プロトコル抽象化, IPC, マルチサーバー, 高性能サーバー, 100,000接続, スケールベンチマーク, CUEIアーキテクチャ, 統一I/F" />
         <link rel="canonical" href="https://socket-manager.github.io/document/" />
 
@@ -27,7 +27,7 @@
             "@type": "WebSite",
             "name": "SOCKET-MANAGER Framework 公式ページ",
             "headline": "SOCKET-MANAGER Framework - Unified Architecture for Realtime & RESTful Services",
-            "description": "SOCKET-MANAGER Framework は、TCP・UDP・WebSocket・REST-API を単一のステートマシン基盤で扱える PHP 向けリアルタイム通信フレームワークです。共有基盤（Union）によるゼロコピー設計と独自イベントループにより、CPU割当なし・メモリ128MBのまま10万同時接続をサブミリ秒帯で安定処理。WebSocket/TCP の実運用スケールベンチマークや高性能 IO ドライバを備え、軽量性・堅牢性・高スループットを両立した次世代の通信基盤を提供します。",
+            "description": "SOCKET-MANAGER Frameworkは、TCP・UDP・WebSocket・WebTransport（QUIC / HTTP/3）・REST-APIを統一アーキテクチャで扱える、次世代型のPHPリアルタイム通信・サーバーアプリケーション開発フレームワークです。CUEIアーキテクチャに基づき、通信抽象化、共有基盤（Union）、イベント駆動処理、プロセス間通信（IPC）を統合。プロトコル処理とアプリケーション層を分離し、コマンドUNITによる柔軟な機能拡張を可能にします。フレームワーク本体にビルトインされたステートマシンは、状態遷移や処理シーケンスを統一的に管理し、非同期処理における一貫性と堅牢性を支えます。共有基盤（Union）によるゼロコピー前提のコンテキスト管理と独自イベントループにより、CPU割当なし・メモリ128MBの条件で、WebSocket / TCPの10万同時接続を維持しながらサブミリ秒レイテンシを実証。さらに、WebTransportサーバー開発環境では、外部Webサーバーを必要としないQUIC / HTTP/3接続の直接終端に対応し、BIDI / UNIストリームとDATAGRAMの統合的な送受信、名前付きストリーム、フレーミング、ブロードキャスト、CIDローテーションを提供します。REST-API開発、Laravel連携、CLIスキャフォールディングにも対応し、軽量性・拡張性・高性能・堅牢性を兼ね備えた通信アプリケーション開発基盤を実現します。",
             "keywords": "SOCKET-MANAGER, PHP Framework, WebSocket, TCP, UDP, REST-API, RESTful-API, ゼロコピー, 共有基盤, Union, ステートマシン, イベントループ, ハイパフォーマンスモード, 高性能サーバー, 100000同時接続, サブミリ秒レイテンシ, スケールベンチマーク, 実運用性能, リアルタイム通信, IPC, マルチサーバー, CUEIアーキテクチャ, 低レイテンシ, 高スループット, 軽量フレームワーク",
             "image": "https://socket-manager.github.io/document/img/index/demo.gif",
             "articleSection": [
@@ -249,6 +249,13 @@
                     統一されたアーキテクチャで取り扱えるほか、
                     Laravel との連携による Web アプリケーションとの融合的な運用も可能です。<br /><br />
 
+                    さらに、<strong>WebTransport（QUIC / HTTP/3）サーバー開発環境</strong> にも対応。<br />
+                    nginxなどの別途Webサーバーを必要とせず、フレームワーク自身で WebTransport 接続を終端できます。<br /><br />
+
+                    <a class="embedded-link" href="https://github.com/socket-manager/webtransport-project" target="_blank" rel="noopener">&gt;&gt; WebTransport（QUIC / HTTP/3）サーバー開発環境</a><br /><br />
+
+                    <strong>従来の通信プロトコルからWebTransportまでを統合的に扱い、ステートマシンによる状態・シーケンス管理にも対応した、次世代型のPHP通信フレームワークです。</strong><br /><br />
+
                     <h3 class="underline">REST-API / ステートマシン対応</h3>
                     SOCKET-MANAGER Framework はリアルタイム通信だけでなく、
                     <strong>REST-API / RESTful-API サーバー開発にも正式対応</strong>しています。<br />
@@ -256,6 +263,10 @@
                     フレームワーク本体にビルトインされた <strong>ステートマシン</strong> により、
                     Chunked Transfer・SSE・Range 送信など、
                     状態遷移を伴う API 処理を効率的かつ安全に実装できます。<br /><br />
+
+                    また、<strong>CUEIアーキテクチャによるプロトコルとアプリケーション層の分離</strong> は WebTransport にも適用されており、
+                    アプリケーション固有の処理をコマンドUNITとして実装できます。<br />
+                    さらに、ビルトインのステートマシンによって、状態遷移や処理シーケンスを統一的に管理できます。<br /><br />
 
                     <h3 class="underline">実運用スケール性能（10万同時接続・サブミリ秒）</h3>
                     本フレームワークは WebSocket / TCP の両方で
@@ -271,6 +282,9 @@
                     <strong>0.02ms（WebSocket） / 0.009ms（TCP）</strong> と極めて高速であり、
                     高負荷時のスケール特性と低レイテンシの両立を実現しています。<br /><br />
 
+                    WebTransport でも、100バイトのペイロードを用いた10,000回の送受信テストにおいて、
+                    <strong>DATAGRAMで平均0.0401ms、BIDIストリームで平均0.0430ms</strong> を記録しています。<br /><br />
+
                     <h3 class="underline">共有基盤（Union）とゼロコピー設計</h3>
                     SOCKET-MANAGER Framework の高いスケール特性を支えているのが、
                     <a class="embedded-link" href="./union.html">共有基盤（Union）</a> による
@@ -280,6 +294,8 @@
                     このゼロコピー構造は、WebSocket / TCP の両方でサブミリ秒帯を実現する
                     本フレームワークの中核要素となっています。<br /><br />
 
+                    WebTransport もこの共有基盤に統合されており、<strong>名前付きストリーム、フレーミングの自動処理、柔軟なブロードキャスト、CIDローテーション</strong>
+                    などをフレームワーク内部で利用できます。<br /><br />
                 </div><br />
 
                 <a id="menu"></a>
