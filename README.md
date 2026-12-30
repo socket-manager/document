@@ -2,8 +2,13 @@
 ※ **REST-API / RESTful-API サーバー開発にも正式対応**  
 ※ **IPC（プロセス間通信）・カスタムコマンド作成機能にも対応**
 
-SOCKET-MANAGER Frameworkは、WebSocketやTCP/UDPといったリアルタイム通信に加え、  
-**REST-API / RESTful-API サーバー開発にも対応したオープンソースフレームワーク**です。  
+SOCKET-MANAGER Frameworkは、WebSocketやTCP / UDPといったリアルタイム通信に加え、  
+REST-API / RESTful-API、WebTransport（QUIC / HTTP/3）サーバー開発にも対応したオープンソースのPHP通信フレームワークです。
+
+プロトコルに依存しない柔軟なネットワーク基盤とCUEIアーキテクチャを採用し、通信処理とアプリケーション層を分離。  
+ビルトインのステートマシンによる状態・シーケンス管理、ゼロコピー設計（Union）、イベント駆動処理などを統合しています。
+
+**従来の通信プロトコルからWebTransportまでを統合的に扱い、アプリケーション開発に必要な機能を備えた、次世代型のPHP通信フレームワークです。**
 
 本フレームワークは、ゼロコピー設計（Union）と後述するハイパフォーマンスモードにより、
 
@@ -40,11 +45,11 @@ https://socket-manager.github.io/document/high-performance.html
 ---
 
 ## 【 概要 】
-SOCKET-MANAGERは、リアルタイム通信を伴うサービス（チャット、ゲーム連携、通知システムなど）に加え、  
-**REST-API / RESTful-API を含む Web API 開発**にも対応したフレームワークです。  
-また、実運用条件で性能検証を行っており、高負荷環境でも破綻しない堅牢性を備えています。  
-PSR-7準拠のHTTPメッセージ処理、イベントハンドラ、ステートマシン、IPC（プロセス間通信）を統合し、  
-高速・柔軟・拡張性の高いアプリケーション開発を支援します。
+SOCKET-MANAGER Frameworkは、リアルタイム通信を伴うサービス（チャット、ゲーム連携、通知システムなど）に加え、REST-API / RESTful-APIを含むWeb API開発や、WebTransport（QUIC / HTTP/3）サーバー開発にも対応したフレームワークです。
+
+WebTransportでは、BIDI / UNIストリームとDATAGRAMを統合的に扱えるほか、名前付きストリーム、フレーミング、ブロードキャスト、CIDローテーションなどの機能を提供します。
+
+また、CUEIアーキテクチャによるプロトコル処理とアプリケーション層の分離、ステートマシンによる状態遷移・処理シーケンスの管理により、通信方式に依存しない柔軟なアプリケーション開発を支援します。
 
 ---
 
@@ -55,6 +60,9 @@ PSR-7準拠のHTTPメッセージ処理、イベントハンドラ、ステー�
 - **TCP：100,000 同時接続・0.52ms・19,000〜21,500 rps**
 - **CPU 割当なし・メモリ 128MB のまま 6 時間耐久・エラーゼロ**
 - **ラウンド間隔なしの連続バーストでも破綻しない堅牢性**
+- **WebTransport（QUIC / HTTP/3）サーバー開発環境**
+- **BIDI / UNIストリームとDATAGRAMの統合的な送受信、フレーミング、ブロードキャスト、CIDローテーション**
+- **ステートマシンによる状態管理・シーケンス管理と、CUEIアーキテクチャによるアプリケーション層の分離**
 - **REST-API / RESTful-API サーバー開発環境（PSR-7準拠）**  
 - **ステートマシンを利用したChunked Transfer / SSE / Range送信などの状態遷移処理**  
 - **IPC（プロセス間通信）によるマルチサーバー連携・プロセス間メッセージング**  
@@ -114,6 +122,33 @@ SOCKET-MANAGER Framework の基盤上に TCP エコー処理をステートマ�
 
 詳細はこちら：  
 https://socket-manager.github.io/document/pure-tcp-scale.html
+
+---
+
+## 【 WebTransport（QUIC / HTTP/3）サーバー開発環境 】
+
+SOCKET-MANAGER Frameworkは、**WebTransport（QUIC / HTTP/3）に対応したPHPサーバー開発環境**を提供しています。
+
+nginxなどの別途Webサーバーを必要とせず、フレームワーク自身でWebTransport接続を直接終端できます。
+
+単なるWebTransport通信ライブラリではなく、アプリケーション開発に必要な機能を統合したフレームワークとして、次の機能を提供します。
+
+- **BIDI / UNIストリームとDATAGRAMの統合的な送受信**
+- **名前付きストリームによる柔軟なストリーム管理**
+- **RAW / LENGTH_PREFIX / JSON形式のフレーミング**
+- **セッション間・ストリーム単位のブロードキャスト**
+- **CIDローテーションの自動管理**
+- **CUEIアーキテクチャによるプロトコル処理とアプリケーション層の分離**
+- **ビルトインのステートマシンによる状態管理・シーケンス管理**
+
+アプリケーション固有の処理はコマンドUNITとして実装できるため、開発者は低レベルの通信処理を個別に実装することなく、ビジネスロジックの開発に集中できます。
+
+また、WebTransportの純粋性能テストでは、100バイトのペイロードを用いた10,000回の送受信において、DATAGRAMで平均0.0401ms、BIDIストリームで平均0.0430msを記録しています。
+
+これらはWebTransportの単接続性能を示すものであり、WebSocket / TCPの10万同時接続テストとは異なる測定条件による結果です。
+
+**WebTransportサーバー開発環境：**  
+https://github.com/socket-manager/webtransport-project
 
 ---
 
@@ -245,6 +280,8 @@ https://github.com/socket-manager/rest-api/
   https://github.com/socket-manager/demo-project/
 - websocket-project — WebSocketサーバー開発環境  
   https://github.com/socket-manager/websocket-project/
+- webtransport-project — WebTransport（QUIC / HTTP/3）サーバー開発環境  
+  https://github.com/socket-manager/webtransport-project
 - new-project — 新規開発テンプレート  
   https://github.com/socket-manager/new-project/
 - contents-project — マインクラフト専用コンテンツ環境  
